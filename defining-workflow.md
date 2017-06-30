@@ -15,10 +15,10 @@ A workflow is also a work. This what makes workflows composable.
 Easy Flows comes with 4 implementations of the `WorkFlow` interface:
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/wiki/j-easy/easy-flows/images/easy-flows.png" width="70%">
+    <img src="https://raw.githubusercontent.com/wiki/j-easy/easy-flows/images/easy-flows.png">
 </p>
 
-#### Conditional flow
+### Conditional flow
 
 A conditional flow is defined by 4 artifacts:
 
@@ -39,7 +39,7 @@ ConditionalFlow conditionalFlow = ConditionalFlow.Builder.aNewConditionalFlow()
         .build();
 ```
 
-#### Sequential flow
+### Sequential flow
 
 A `SequentialFlow` as its name implies executes a set of work units in sequence. If a work fails, next works in the pipeline will be skipped. To create a `SequentialFlow `, you can use the `SequentialFlow.Builder` :
 
@@ -52,7 +52,7 @@ SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
         .build();
 ```
 
-#### Parallel flow
+### Parallel flow
 
 A parallel flow executes a set of works in parallel. The status of a parallel flow execution is defined as:
 
@@ -66,7 +66,7 @@ ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
         .build();
 ```
 
-#### Repeat flow
+### Repeat flow
 
 ```java
 RepeatFlow repeatFlow = RepeatFlow .Builder.aNewRepeatFlow()
