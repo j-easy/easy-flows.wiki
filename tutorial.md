@@ -70,7 +70,27 @@ WorkReport workReport = workFlowEngine.run(workflow);
 To run this tutorial, please use the following commands:
 
 ```
+$ git clone https://github.com/j-easy/easy-flows.git
+$ cd easy-flows
+$ mvn install
+$ mvn -Dtest=org.jeasy.flows.engine.WorkFlowEngineImplTest#defineWorkFlowInlineAndExecuteIt test 
+```
 
+You should see the following output:
+
+```
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running org.jeasy.flows.engine.WorkFlowEngineImplTest
+2017-06-30 22:13:11.325 INFO [org.jeasy.flows.engine.WorkFlowEngineImpl run] - Running workflow '024163b7-fd57-44ae-8d20-c533ed448819'
+foo
+foo
+foo
+hello
+world
+done
+workflow report = DefaultWorkReport {status=COMPLETED, error=''}
 ```
 
 This is not a very useful workflow, but just to give you an idea about how to write workflows with Easy Flows.
