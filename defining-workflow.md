@@ -41,7 +41,7 @@ ConditionalFlow conditionalFlow = ConditionalFlow.Builder.aNewConditionalFlow()
 
 ### Sequential flow
 
-A `SequentialFlow` as its name implies executes a set of work units in sequence. If a work fails, next works in the pipeline will be skipped. To create a `SequentialFlow `, you can use the `SequentialFlow.Builder` :
+A `SequentialFlow`, as its name implies, executes a set of work units in sequence. If a work fails, next works in the pipeline will be skipped. To create a `SequentialFlow `, you can use the `SequentialFlow.Builder` :
 
 ```java
 SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
