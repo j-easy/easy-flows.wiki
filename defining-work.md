@@ -1,4 +1,4 @@
-## The `Work` abstraction and related APIs
+## The `Work` abstraction and its related APIs
 
 A unit of work in Easy Flows is represented by the `Work` interface:
 
