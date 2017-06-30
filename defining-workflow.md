@@ -59,6 +59,8 @@ A parallel flow executes a set of works in parallel. The status of a parallel fl
  * `WorkStatus#COMPLETED` : If all works have successfully completed
  * `WorkStatus#FAILED` : If one of the works has failed
 
+To create a `Parallel Flow`, you can use the `ParallelFlow.Builder` :
+
 ```java
 ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
         .named("execute 'work1', 'work2' and 'work3' in parallel")
