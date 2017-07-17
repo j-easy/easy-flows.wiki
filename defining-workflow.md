@@ -70,7 +70,7 @@ ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
 
 ### Repeat flow
 
-A `RepeatFlow` executes a given work in loop until a condition becomes `true`. The condition is expressed using a `WorkReportPredicate`. To create a `RepeatFlow `, you can use the `RepeatFlow.Builder` :
+A `RepeatFlow` executes a given work in loop until a condition becomes `true` or for a fixed number of times. The condition is expressed using a `WorkReportPredicate`. To create a `RepeatFlow `, you can use the `RepeatFlow.Builder` :
 
 ```java
 RepeatFlow repeatFlow = RepeatFlow .Builder.aNewRepeatFlow()
