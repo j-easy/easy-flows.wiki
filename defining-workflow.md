@@ -8,7 +8,7 @@ public interface WorkFlow extends Work {
 }
 ```
 
-A workflow is also a work. This what makes workflows composable.
+A workflow is also a work. This is what makes workflows composable.
 
 ## Built-in flows
 
