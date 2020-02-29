@@ -22,10 +22,10 @@ Easy Flows comes with 4 implementations of the `WorkFlow` interface:
 
 A conditional flow is defined by 4 artifacts:
 
-* The work to execute first
+* The unit of work to execute first
 * A `WorkReportPredicate` for the conditional logic
-* The work to execute if the predicate is satisfied
-* The work to execute if the predicate is not satisfied (optional)
+* The unit of work to execute if the predicate is satisfied
+* The unit of work to execute if the predicate is not satisfied (optional)
 
 To create a `ConditionalFlow`, you can use the `ConditionalFlow.Builder` :
 
@@ -41,7 +41,7 @@ ConditionalFlow conditionalFlow = ConditionalFlow.Builder.aNewConditionalFlow()
 
 ### Sequential flow
 
-A `SequentialFlow`, as its name implies, executes a set of work units in sequence. If a work fails, next works in the pipeline will be skipped. To create a `SequentialFlow `, you can use the `SequentialFlow.Builder` :
+A `SequentialFlow`, as its name implies, executes a set of work units in sequence. If a work unit fails, next work units in the pipeline will be skipped. To create a `SequentialFlow `, you can use the `SequentialFlow.Builder` :
 
 ```java
 SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
@@ -54,10 +54,10 @@ SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
 
 ### Parallel flow
 
-A parallel flow executes a set of works in parallel. The status of a parallel flow execution is defined as:
+A parallel flow executes a set of work units in parallel. The status of a parallel flow execution is defined as:
 
- * `WorkStatus#COMPLETED` : If all works have successfully completed
- * `WorkStatus#FAILED` : If one of the works has failed
+ * `WorkStatus#COMPLETED` : If all work units have successfully completed
+ * `WorkStatus#FAILED` : If one of the work units has failed
 
 To create a `ParallelFlow`, you can use the `ParallelFlow.Builder` :
 
@@ -70,7 +70,7 @@ ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
 
 ### Repeat flow
 
-A `RepeatFlow` executes a given work in loop until a condition becomes `true` or for a fixed number of times. The condition is expressed using a `WorkReportPredicate`. To create a `RepeatFlow `, you can use the `RepeatFlow.Builder` :
+A `RepeatFlow` executes a given work in loop until a condition becomes `true` or for a fixed number of times. The condition is expressed using a `WorkReportPredicate`. To create a `RepeatFlow`, you can use the `RepeatFlow.Builder` :
 
 ```java
 RepeatFlow repeatFlow = RepeatFlow .Builder.aNewRepeatFlow()
@@ -89,7 +89,6 @@ RepeatFlow repeatFlow = RepeatFlow .Builder.aNewRepeatFlow()
 ```
 
 Those are the basic flows you need to know to start creating workflows with Easy Flows.
-You don't need to learn a complex notation or concepts, just a few natural APIs that are easy to think about.
 
 ## Creating custom flows
 
