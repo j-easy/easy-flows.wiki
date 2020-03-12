@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-Easy Flows is a single jar file with no dependencies. You have to add the **_easy-flows-0.1.jar_** file to your application's classpath.
+Easy Flows is a single jar file with no dependencies. You have to add the **_easy-flows-0.2.jar_** file to your application's classpath.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -24,13 +24,13 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-flows</artifactId>
-    <version>0.1</version>
+    <version>0.2</version>
 </dependency>
 ```
 
 ## Use a snapshot version
 
-To use the current snapshot version `0.2-SNAPSHOT`, you need to declare sonatype's snapshot repository in your `pom.xml`:
+To use the current snapshot version `0.3-SNAPSHOT`, you need to declare sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repositories>
