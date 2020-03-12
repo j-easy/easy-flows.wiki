@@ -5,7 +5,7 @@ The `WorkFlowEngine` interface represents a workflow engine :
 ```java
 public interface WorkFlowEngine {
 
-    WorkReport run(WorkFlow workFlow);
+    WorkReport run(WorkFlow workFlow, WorkContext workContext);
 
 }
 ```
@@ -20,7 +20,8 @@ You can then execute a `WorkFlow` by invoking the `run` method :
 
 ```java
 WorkFlow workFlow = ... // create work flow
-WorkReport workReport = workFlowEngine.run(workflow);
+WorkContext workContext = new WorkContext(); // create initial work context (can be used to pass parameters)
+WorkReport workReport = workFlowEngine.run(workflow, workContext);
 ```
 
 At the end of execution, a `WorkReport` is returned.
