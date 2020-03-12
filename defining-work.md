@@ -7,7 +7,7 @@ public interface Work extends Callable<WorkReport> {
 
     String getName();
 
-    WorkReport call();
+    WorkReport call(WorkContext workContext);
 }
 ```
 
