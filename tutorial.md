@@ -13,9 +13,9 @@ class PrintMessageWork implements Work {
         return "print message work";
     }
 
-    public WorkReport call() {
+    public WorkReport call(WorkContext workContext) {
         System.out.println(message);
-        return new DefaultWorkReport(WorkStatus.COMPLETED);
+        return new DefaultWorkReport(WorkStatus.COMPLETED, workContext);
     }
 }
 ```
@@ -47,6 +47,7 @@ PrintMessageWork work3 = new PrintMessageWork("world");
 PrintMessageWork work4 = new PrintMessageWork("ok");
 PrintMessageWork work5 = new PrintMessageWork("nok");
 
+ExecutorService executorService = Executors.newFixedThreadPool(2);
 WorkFlow workflow = aNewSequentialFlow() // flow 4
         .execute(aNewRepeatFlow() // flow 1
                     .named("print foo 3 times")
@@ -54,7 +55,7 @@ WorkFlow workflow = aNewSequentialFlow() // flow 4
                     .times(3)
                     .build())
         .then(aNewConditionalFlow() // flow 3
-                .execute(aNewParallelFlow() // flow 2
+                .execute(aNewParallelFlow(executorService) // flow 2
                             .named("print 'hello' and 'world' in parallel")
                             .execute(work2, work3)
                             .build())
@@ -65,7 +66,9 @@ WorkFlow workflow = aNewSequentialFlow() // flow 4
         .build();
 
 WorkFlowEngine workFlowEngine = aNewWorkFlowEngine().build();
-WorkReport workReport = workFlowEngine.run(workflow);
+WorkContext workContext = new WorkContext();
+WorkReport workReport = workFlowEngine.run(workflow, workContext);
+executorService.shutdown();
 ```
 
 To run this tutorial, please use the following commands:
@@ -91,7 +94,7 @@ foo
 hello
 world
 done
-workflow report = DefaultWorkReport {status=COMPLETED, error=''}
+workflow report = DefaultWorkReport {status=COMPLETED, context={}, error=''}
 ```
 
 This is not a very useful workflow, but just to give you an idea about how to write workflows with Easy Flows.
