@@ -62,11 +62,15 @@ A parallel flow executes a set of work units in parallel. The status of a parall
 To create a `ParallelFlow`, you can use the `ParallelFlow.Builder` :
 
 ```java
-ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
+ExecutorService executorService = ..
+ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow(executorService)
         .named("execute 'work1', 'work2' and 'work3' in parallel")
         .execute(work1, work2, work3)
         .build();
+executorService.shutdown();
 ```
+
+NB: It is the responsibility of the caller to manage the lifecycle of the executor service.
 
 ### Repeat flow
 
