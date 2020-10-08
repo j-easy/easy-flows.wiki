@@ -45,7 +45,7 @@ A `SequentialFlow`, as its name implies, executes a set of work units in sequenc
 
 ```java
 SequentialFlow sequentialFlow = SequentialFlow .Builder.aNewSequentialFlow()
-        ..named("execute 'work1', 'work2' and 'work3' in sequence")
+        .named("execute 'work1', 'work2' and 'work3' in sequence")
         .execute(work1)
         .then(work2)
         .then(work3)
@@ -63,9 +63,10 @@ To create a `ParallelFlow`, you can use the `ParallelFlow.Builder` :
 
 ```java
 ExecutorService executorService = ..
-ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow(executorService)
+ParallelFlow parallelFlow = ParallelFlow .Builder.aNewParallelFlow()
         .named("execute 'work1', 'work2' and 'work3' in parallel")
         .execute(work1, work2, work3)
+        .with(executorService)
         .build();
 executorService.shutdown();
 ```
