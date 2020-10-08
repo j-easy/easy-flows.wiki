@@ -12,4 +12,3 @@
 * Get involved
   * [Release notes](https://github.com/j-easy/easy-flows/releases)
   * [Issue tracker](https://github.com/j-easy/easy-flows/issues)
-  * [Gitter channel](https://gitter.im/j-easy/easy-flows)
